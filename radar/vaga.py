@@ -28,7 +28,7 @@ FORA_DO_ASSUNTO = re.compile(
 
 NIVEIS = [
     ("Estágio", r"\bestag(?:io|iari[oa]s?)\b|\bintern(?:ship)?\b"),
-    ("Júnior", r"\bjunior\b|\bjr\b"),
+    ("Júnior", r"\bjunior\b|\bjr\b|\bearly career\b|\bentry[- ]level\b"),
     ("Pleno", r"\bpleno\b|\bpl\b|\bmid[- ]level\b"),
     ("Sênior", r"\bsenior\b|\bsr\b"),
 ]
@@ -61,6 +61,14 @@ class Vaga:
     niveis: list[str] = field(default_factory=list)
     modalidades: list[str] = field(default_factory=list)
     anos_de_experiencia: int | None = None
+
+
+def _achar_niveis(texto: str) -> list[str]:
+    """O título manda. O resto do texto pode citar outros níveis, como "apoio de pessoas seniores"."""
+    for trecho in (texto.strip().split("\n")[0], texto):
+        if niveis := [nome for nome, padrao in NIVEIS if re.search(padrao, trecho)]:
+            return niveis
+    return []
 
 
 def _e_titulo(linha: str) -> bool:
@@ -141,7 +149,7 @@ def ler_vaga(texto: str) -> Vaga:
         modalidades = ["Híbrido"]
     return Vaga(
         requisitos=requisitos,
-        niveis=[nome for nome, padrao in NIVEIS if re.search(padrao, simples)],
+        niveis=_achar_niveis(simples),
         modalidades=modalidades,
         anos_de_experiencia=max(anos, default=None),
     )

@@ -12,7 +12,7 @@ Situacao = Literal["atende", "estudando", "parecida", "falta"]
 TAMANHO_MAXIMO = 20_000
 PESO_OBRIGATORIO, PESO_DIFERENCIAL = 3, 1
 VALOR: dict[Situacao, float] = {"atende": 1.0, "estudando": 0.5, "parecida": 0.5, "falta": 0.0}
-MINIMO_DE_REQUISITOS = 3
+MINIMO_DE_REQUISITOS = 4
 
 
 @dataclass

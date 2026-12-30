@@ -47,9 +47,9 @@ def ana(abrir):
 
 
 def test_compara_varias_vagas_sem_conta(abrir):
-    corpo = {"curriculo": "Python e Git", "vagas": ["Python, Git, SQL", "Java"]}
+    corpo = {"curriculo": "Python e Git", "vagas": ["Python, Git, SQL, AWS", "Java"]}
     resposta = abrir().post("/api/comparacoes", json=corpo)
-    assert [r["compatibilidade"] for r in resposta.json()] == [67, None]
+    assert [r["compatibilidade"] for r in resposta.json()] == [50, None]
 
 
 @pytest.mark.parametrize("corpo", [

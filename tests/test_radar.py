@@ -69,6 +69,11 @@ def test_dados_gerais_da_vaga():
     assert vaga.anos_de_experiencia == 2
 
 
+def test_nivel_do_titulo_vale_mais():
+    assert ler_vaga("Estágio em dados\nVocê terá apoio de uma pessoa sênior").niveis == ["Estágio"]
+    assert ler_vaga("Pessoa desenvolvedora\nNível: pleno").niveis == ["Pleno"]
+
+
 def test_curriculo_separa_estudo_e_negacao():
     lido = ler_curriculo("Projetos com Python.\nEstudando:\n- Docker\n- Python\n\nNão tenho experiência com AWS.")
     assert lido.usadas == {"Python"}
@@ -90,11 +95,11 @@ def test_nota_pesa_mais_o_obrigatorio():
 
 
 def test_parecida_e_estudando_valem_metade():
-    resultado = comparar("PostgreSQL\nDocker\nGit", "MySQL e GitHub.\nEstou estudando Docker.")
+    resultado = comparar("PostgreSQL\nDocker\nGit\nAWS", "MySQL e GitHub.\nEstou estudando Docker.")
     assert {item.nome: item.situacao for item in resultado.itens} == {
-        "PostgreSQL": "parecida", "Docker": "estudando", "Git": "atende",
+        "PostgreSQL": "parecida", "Docker": "estudando", "Git": "atende", "AWS": "falta",
     }
-    assert resultado.compatibilidade == 67
+    assert resultado.compatibilidade == 50
 
 
 @pytest.mark.parametrize(("curriculo", "situacao"), [

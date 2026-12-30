@@ -67,7 +67,8 @@ function criarGrupo({ titulo, classe, situacoes }, itens) {
 function criarVaga(vaga, aberta = false) {
   const { titulo, link, data, resultado } = vaga;
   const { compatibilidade, itens, avisos } = resultado;
-  const partes = [niveisDe(vaga).join(' ou '), modalidadesDe(vaga).join(' ou '), data && new Date(data).toLocaleDateString('pt-BR')];
+  const partes = [niveisDe(vaga).join(' ou '), modalidadesDe(vaga).join(' ou '), data && new Date(data).toLocaleDateString('pt-BR'),
+    itens.length && `${itens.length} ${itens.length === 1 ? 'requisito lido' : 'requisitos lidos'}`];
   const semNota = compatibilidade === null;
 
   const resumo = criar('summary', {},

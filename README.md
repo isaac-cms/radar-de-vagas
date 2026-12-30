@@ -42,7 +42,7 @@ Requisito exigido tem peso 3; diferencial, peso 1. Cada um vale:
 | Estudando ou parecida | 0,5 | O currículo diz "estudando Docker", ou tem MySQL e a vaga pede PostgreSQL |
 | Falta | 0 | Não aparece no currículo |
 
-Com menos de três requisitos reconhecidos, não há nota. Os pesos são uma escolha minha, não foram calibrados com resultados de seleções reais.
+Com menos de quatro requisitos reconhecidos, não há nota. Os pesos são uma escolha minha, não foram calibrados com resultados de seleções reais.
 
 ## Resultados
 
