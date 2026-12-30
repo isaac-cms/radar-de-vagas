@@ -71,7 +71,7 @@ def _e_titulo(linha: str) -> bool:
 
 
 # Aceita um termo desconhecido no meio da lista: "FastAPI, Celery, Docker ou AWS".
-LIGACAO = r"\s*(?:,(?: [\w .+#-]{1,25},)?|/|e/ou|ou|, ou)\s*(?:em |com )?"
+LIGACAO = r"\s*(?:,(?: [\w .+#-]{1,25},)?|/|,? ?(?:e/ou|ou|and/or|or))\s*(?:em |com )?"
 
 
 def _agrupar(texto: str, citacoes: list[Citacao]) -> list[list[Citacao]]:
@@ -86,7 +86,7 @@ def _agrupar(texto: str, citacoes: list[Citacao]) -> list[list[Citacao]]:
             listas.append([citacao])
     for lista in listas:
         ligacoes = [texto[a.fim:b.inicio] for a, b in pairwise(lista)]
-        if any(re.search(r"\bou\b", ligacao) for ligacao in ligacoes):
+        if any(re.search(r"\b(?:ou|or)\b", ligacao) for ligacao in ligacoes):
             grupos.append(lista)
         else:
             grupos.extend([citacao] for citacao in lista)

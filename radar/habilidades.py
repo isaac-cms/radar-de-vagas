@@ -112,7 +112,7 @@ CATALOGO = {
     },
     "Práticas": {
         "Git": r"git",
-        "GitHub": r"github(?! actions)",
+        "GitHub": r"github(?! actions| copilot)",
         "GitLab": r"gitlab(?![ -]ci)",
         "Testes automatizados": r"testes? (?:automatizados?|unitarios?|de integracao|e2e)|unit tests?|tdd",
         "pytest": r"pytest",
@@ -195,6 +195,7 @@ COMPROVA = {
 
 AREA = {nome: area for area, itens in CATALOGO.items() for nome in itens}
 
+LINK = re.compile(r"https?://[^\s)>\"]+")
 ANTES, DEPOIS = r"(?<![\w+#.@])", r"(?![\w+#@]|\.\w|-\w)"
 
 PADROES = {
@@ -204,7 +205,7 @@ PADROES = {
 }
 
 # "C", "R" e "Go" também são letras e palavras comuns. Só valem com maiúscula e dentro de uma lista.
-ANTES_DE_CURTA = r"(?:(?<=[,/;(|•] )|(?<=[,/(|])|(?<= e )|(?<= ou )|(?<=[Ll]inguagem ))"
+ANTES_DE_CURTA = r"(?:(?<=[,/;(|•] )|(?<=[,/(|])|(?<= e )|(?<= ou )|(?<= or )|(?<=[Ll]inguagem ))"
 CURTAS = {
     nome: re.compile(rf"{ANTES_DE_CURTA}{nome}(?![\w+#$&-])|(?<![\w+#.@$&-]){nome}(?= ?[,/|)])")
     for nome in ("C", "R", "Go")
@@ -228,6 +229,8 @@ class Citacao:
 
 def encontrar(texto: str) -> list[Citacao]:
     """Acha as habilidades do catálogo, na ordem em que aparecem."""
+    # Links viram espaços: "?utm_source=github" não quer dizer que a vaga pede GitHub.
+    texto = LINK.sub(lambda link: " " * len(link.group()), texto)
     simples = sem_acentos(texto)
     achados = [
         Citacao(nome, achado.start(), achado.end())

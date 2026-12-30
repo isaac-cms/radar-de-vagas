@@ -3,7 +3,7 @@
 import re
 import unicodedata
 
-FIM_DE_FRASE = re.compile(r"[.!?;](?=\s|$)|\n")
+FIM_DE_FRASE = re.compile(r"[.!?;](?=\s|$)|\n|</li>|<br ?/?>")
 
 
 def sem_acentos(texto: str) -> str:
