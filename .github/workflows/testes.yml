@@ -23,8 +23,8 @@ jobs:
           --health-interval 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
@@ -43,7 +43,9 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker compose up --build --detach
-      - name: Conferir a API ligada ao banco
-        run: curl --fail --silent --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8000/api/saude
+      - name: Conferir a página e a API ligada ao banco
+        run: |
+          curl --fail --silent --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8000/api/saude
+          curl --fail --silent --output /dev/null http://localhost:8000/pagina/app.js
