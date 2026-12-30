@@ -1,0 +1,10 @@
+.git
+.github
+.venv
+treino
+tests
+dados
+pagina
+**/__pycache__
+*.db
+.env

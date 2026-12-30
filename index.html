@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar de vagas</title>
+  <meta name="description" content="Compare seu currículo com vagas de tecnologia abertas agora e veja o que você já atende e o que falta. Grátis e sem cadastro.">
+  <meta name="theme-color" content="#0b4a45">
+  <meta property="og:title" content="Radar de vagas">
+  <meta property="og:description" content="Compare seu currículo com vagas de tecnologia abertas agora e veja o que falta.">
+  <link rel="icon" href="pagina/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="pagina/fontes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="pagina/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#vagas">Pular para as vagas</a>
+  <header class="topo">
+    <nav class="menu" aria-label="Principal">
+      <strong>Radar de vagas</strong>
+      <a href="#vagas">Vagas</a>
+      <a href="#acompanhamento">Acompanhamento <span id="total-acompanhadas"></span></a>
+      <button type="button" id="abrir-conta" hidden>Entrar</button>
+    </nav>
+    <div class="curriculo">
+      <div>
+        <h1>Quais vagas combinam com você?</h1>
+        <p class="chamada">Cole seu currículo. O radar lê as vagas de tecnologia abertas agora e mostra o que você já atende e o que falta.</p>
+      </div>
+      <form id="formulario-curriculo">
+        <label for="curriculo">Seu currículo</label>
+        <textarea id="curriculo" rows="9" maxlength="20000" required aria-describedby="ajuda-curriculo"></textarea>
+        <div class="linha">
+          <button class="principal" type="submit" id="comparar" disabled>Preparando…</button>
+          <p id="ajuda-curriculo"></p>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <section class="bloco" id="vagas" aria-labelledby="titulo-vagas">
+      <div class="bloco__topo">
+        <h2 id="titulo-vagas">Vagas abertas</h2>
+        <p id="situacao-vagas" role="status">Buscando vagas…</p>
+      </div>
+
+      <div class="estudo" id="estudo" hidden>
+        <h3>O que mais falta nestas vagas</h3>
+        <ol id="lista-estudo"></ol>
+      </div>
+
+      <div class="filtros">
+        <label>Nível
+          <select id="filtro-nivel">
+            <option value="">Todos</option>
+            <option value="inicio">Estágio e júnior</option>
+            <option value="Pleno">Pleno</option>
+            <option value="Sênior">Sênior</option>
+          </select>
+        </label>
+        <label>Modalidade
+          <select id="filtro-modalidade">
+            <option value="">Todas</option>
+            <option>Remoto</option>
+            <option>Híbrido</option>
+            <option>Presencial</option>
+          </select>
+        </label>
+        <details class="colar">
+          <summary>Colar outra vaga</summary>
+          <form id="formulario-vaga">
+            <label for="nome-vaga">Nome da vaga</label>
+            <input id="nome-vaga" maxlength="200" required>
+            <label for="texto-vaga">Texto completo da vaga</label>
+            <textarea id="texto-vaga" rows="8" maxlength="20000" required></textarea>
+            <button class="principal" type="submit" id="comparar-vaga">Comparar esta vaga</button>
+          </form>
+        </details>
+      </div>
+      <div class="vagas" id="lista-vagas"></div>
+      <p class="fonte">As vagas vêm dos repositórios públicos <a href="https://github.com/backend-br/vagas/issues">backend-br</a> e <a href="https://github.com/frontendbr/vagas/issues">frontendbr</a>, no GitHub. Confira sempre o anúncio original.</p>
+    </section>
+
+    <section class="bloco bloco--claro" id="acompanhamento" aria-labelledby="titulo-acompanhamento">
+      <div class="bloco__topo">
+        <h2 id="titulo-acompanhamento">Acompanhamento</h2>
+        <p id="ajuda-acompanhamento"></p>
+      </div>
+      <ul class="acompanhadas" id="lista-acompanhadas"></ul>
+    </section>
+
+    <section class="bloco metodo" aria-labelledby="titulo-metodo">
+      <h2 id="titulo-metodo">Como a nota é calculada</h2>
+      <div class="metodo__texto">
+        <p>O radar separa o que a vaga exige do que é diferencial. O exigido pesa três vezes mais. Quando a vaga aceita "Python ou Java", basta conhecer uma.</p>
+        <p>O que você está estudando, ou uma tecnologia parecida, vale metade. Se o currículo cita FastAPI, ele já conta como Python.</p>
+        <p>Em 283 vagas reais que não usei para ajustar o programa, ele encontrou 96% das tecnologias marcadas pelos moderadores.</p>
+        <p><strong>A nota não prevê contratação.</strong> Ela compara habilidades técnicas citadas nos textos. Tempo de experiência, formação e comportamento ficam de fora.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto de estudo de <a href="https://github.com/isaac-cms">Isaac Cardoso</a></p>
+    <p><a href="https://github.com/isaac-cms/radar-de-vagas">Ver o código</a></p>
+  </footer>
+
+  <dialog id="janela-conta" aria-labelledby="titulo-conta">
+    <form id="formulario-conta">
+      <h2 id="titulo-conta">Entrar</h2>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="senha">Senha, com pelo menos 10 caracteres</label>
+      <input id="senha" type="password" autocomplete="current-password" minlength="10" maxlength="200" required>
+      <p class="erro" id="erro-conta" role="alert"></p>
+      <button class="principal" type="submit" value="entrar">Entrar</button>
+      <button type="submit" value="criar">Criar conta</button>
+      <button type="button" id="fechar-conta">Cancelar</button>
+    </form>
+  </dialog>
+  <p class="recado" id="recado" role="status"></p>
+  <script type="module" src="pagina/app.js"></script>
+</body>
+</html>
